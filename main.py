@@ -44,7 +44,7 @@ def p(s):
   elif c=='w':w|=1<<i
   elif c=='W':W|=1<<i
  return b,B,w,W,0 if s[33]=='b' else 1,int(s[35:])
-def v(b,B,w,W,z):
+def v(b,B,w,W,z,n):
  a=0;y=0;m=b|B
  while m:
   x=m&-m;q=x.bit_length()-1;m^=x
@@ -56,7 +56,7 @@ def v(b,B,w,W,z):
   if W>>q&1:a-=130;y-=K[31-q]
   else:a-=100;y-=P[31-q]
  t=a*(24-(b|B|w|W).bit_count())//96
- return a+y+t if z==0 else-(a+y+t)
+ return a+y+t+2*len(n)if z==0 else-(a+y+t+2*len(n))
 def m(b,B,w,W,z,f,t,c):
  if z==0:
   w&=~c;W&=~c
@@ -77,7 +77,7 @@ def s(b,B,w,W,z,q,y,d,a,e,l):
  if q>=40 or y>=400:return 0
  n=g(b,B,w,W,z)
  if not n:return-M+l
- if d<=0 and not n[0]>>10 or l>=120:return v(b,B,w,W,z)
+ if d<=0 and not n[0]>>10 or l>=120:return v(b,B,w,W,z,n)
  h=(b,B,w,W,z,q)
  r=T.get(h)
  t=-1
