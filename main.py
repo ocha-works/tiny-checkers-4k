@@ -146,5 +146,5 @@ while 1:
   b,B,w,W,z,t=p(G["position"])
   x=r(b,B,w,W,z,t,G["plies"])
   f=x&31;o=(x>>5)&31
-  s=next((y for y in G["legal_moves"] if Q(y[:2])==f and Q(y[-2:])==o),G["legal_moves"][0])
-  G=q("/move",{"game":G["game"],"move":s})
+  A=next((y for y in G["legal_moves"] if Q(y[:2])==f and Q(y[-2:])==o),G["legal_moves"][0])
+  G=q("/move",{"game":G["game"],"move":A})
